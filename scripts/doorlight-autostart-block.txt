@@ -1,0 +1,18 @@
+
+# >>> doorlight >>>（整段删除即卸载，删除后 rm -rf /data/smartlight-door）
+# 门开→灯效联动：全关=灭，仅左=左红，仅右=右红，双侧都开=中红
+# 只读 doorsStatus（1 次/秒），只在门状态变化时发一次请求，静止时零请求，不会引起屏幕闪烁
+# 全程在后台子 shell 内执行，不阻塞 SSH 钩子；先等 /data 挂载到位再拉起，退出后 30 秒自动重启
+(
+    i=0
+    while [ "$i" -lt 24 ] && [ ! -x /data/smartlight-door/doorlight.sh ]; do
+        sleep 5
+        i=$((i + 1))
+    done
+    sleep 15
+    while [ -x /data/smartlight-door/doorlight.sh ]; do
+        setsid sh /data/smartlight-door/doorlight.sh live 0
+        sleep 30
+    done
+) </dev/null >/dev/null 2>&1 &
+# <<< doorlight <<<
