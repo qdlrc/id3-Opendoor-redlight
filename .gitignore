@@ -1,0 +1,14 @@
+# 运行日志与打包产物
+*.log
+*.log.old
+*.zip
+
+# 部署时生成的备份（含车机自身脚本的副本，不随仓库分发）
+*.bak-*
+md5-before.txt
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+*.swp
+__pycache__/
