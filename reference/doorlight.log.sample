@@ -1,0 +1,30 @@
+23:08:49 start v4.0 pid=7612 mode=live dur=0s 单侧=左/右红 双侧=中红
+23:08:49 doors=[] t=1
+23:10:27 doors=[R ] t=689
+23:10:27 POST right(62) -> /smartlight/queuedpurposes/76978777-b514-407c-93f1-3413fe012ef4
+23:10:30 doors=[L ] t=713
+23:10:31 POST left(60) -> /smartlight/queuedpurposes/58ceb63a-4e23-4e9b-b1a5-9eef5eb8f1f4
+23:10:31 DELETE /smartlight/queuedpurposes/76978777-b514-407c-93f1-3413fe012ef4 -> 200
+23:10:33 doors=[] t=729
+23:10:33 DELETE /smartlight/queuedpurposes/58ceb63a-4e23-4e9b-b1a5-9eef5eb8f1f4 -> 200
+23:10:34 doors=[R ] t=737
+23:10:34 POST right(62) -> /smartlight/queuedpurposes/0761be2d-3135-4c59-a69b-06e2301141b6
+23:10:36 doors=[L R ] t=753
+23:10:36 POST mid(64) -> /smartlight/queuedpurposes/a3f4ced6-7fcb-42f5-a483-ef381634b3ac
+23:10:36 DELETE /smartlight/queuedpurposes/0761be2d-3135-4c59-a69b-06e2301141b6 -> 200
+23:10:39 doors=[] t=777
+23:10:39 DELETE /smartlight/queuedpurposes/a3f4ced6-7fcb-42f5-a483-ef381634b3ac -> 200
+23:10:41 doors=[L ] t=793
+23:10:41 POST left(60) -> /smartlight/queuedpurposes/b176e661-1604-4923-a73f-5a4b54af80d7
+23:10:43 doors=[L R ] t=809
+23:10:44 POST mid(64) -> /smartlight/queuedpurposes/4694c1d7-2fa0-4593-8d30-f3809070d6f0
+23:10:44 DELETE /smartlight/queuedpurposes/b176e661-1604-4923-a73f-5a4b54af80d7 -> 200
+23:10:46 doors=[L ] t=825
+23:10:46 POST left(60) -> /smartlight/queuedpurposes/b7375b44-a75d-4bdb-a185-1032f7bada60
+23:10:46 DELETE /smartlight/queuedpurposes/4694c1d7-2fa0-4593-8d30-f3809070d6f0 -> 200
+23:10:48 doors=[] t=841
+23:10:48 DELETE /smartlight/queuedpurposes/b7375b44-a75d-4bdb-a185-1032f7bada60 -> 200
+23:10:51 doors=[R ] t=865
+23:10:51 POST right(62) -> /smartlight/queuedpurposes/c833a564-7606-4fe7-9654-dc164dcac467
+23:10:52 doors=[] t=873
+23:10:52 DELETE /smartlight/queuedpurposes/c833a564-7606-4fe7-9654-dc164dcac467 -> 200
