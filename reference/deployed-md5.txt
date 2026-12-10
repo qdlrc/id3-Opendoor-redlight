@@ -1,0 +1,49 @@
+# 部署记录与备份清单
+
+## 验收时（2026-12-10 07:11）的线上状态
+
+| 项目 | 值 |
+|---|---|
+| 车机 boot | 约 23:08:27（UTC） |
+| 自启拉起时刻 | 23:08:49（开机后 22 秒） |
+| doorlight pid | 7612 |
+| 实例数 | 1（守护子 shell pid 4093 每 30 秒巡检） |
+| autostart.sh md5 | af93a799de4db74cf9133f60522b0f9b |
+| doorlight.sh md5 | b0e382c47cfe5ffd89c0592c9d74ac0d |
+| 锁文件 | /tmp/doorlight.lock → 7612 |
+| 队列状态 | {"data":[],"status":"ok"} |
+| doorsStatus 延迟 | HTTP 200 / 0.001~0.002s |
+| 本方案 CPU | 176 ticks / 9 分钟 ≈ 0.3% |
+
+## 文件位置
+
+| 用途 | 路径 |
+|---|---|
+| 脚本本体 | /data/smartlight-door/doorlight.sh |
+| 日志 | /data/smartlight-door/doorlight.log（>1MB 轮转为 .old） |
+| 锁文件 | /tmp/doorlight.lock（tmpfs，重启即清） |
+| 自启段所在 | /lge/app_rw/ssh/smartlight-agl/autostart.sh（第 10~26 行，文件共 26 行） |
+| 启动钩子 | /data/lge/wlan/hook.sh（第 183 行同步调用 autostart.sh） |
+| 备份目录 | /data/doorlight-backup-20261210-2145/ |
+
+## 备份文件
+
+| 文件 | 说明 |
+|---|---|
+| autostart.sh.bak-20261209-2259 | 改动前原件 |
+| autostart.sh.bak-20261209-2302-v1 | 第一版自启段（无守护循环） |
+| /data/doorlight-backup-20261210-2145/ | autostart.sh、boot-start.sh、trigger_light.sh、carplay_light.sh + md5-before.txt |
+
+## 分区
+
+| 挂载点 | 设备 | 类型 | 特性 |
+|---|---|---|---|
+| / | — | 只读 | 不可写，别想往这里放东西 |
+| /data | /dev/sda20 | ext4 | 持久，脚本放这里 |
+| /lge/app_rw | /dev/sda48 | ext4 | 持久，autostart.sh 在这里 |
+| /tmp | tmpfs | tmpfs | 重启即清空，只放锁文件和临时脚本 |
+
+## 时间基准
+
+车机时钟比北京慢 8 小时（走 UTC）。宿主机 07:11 = 车机 23:11（前一天）。
+比对日志时间戳时以车机时间为准，不要以为日志"停在昨晚"就是没跑。
